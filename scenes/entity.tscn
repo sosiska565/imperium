@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://duhm1blwhymmc"]
+
+[ext_resource type="Script" uid="uid://detr28r73rwvo" path="res://scripts/Entity.cs" id="1_iiwub"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_og8qq"]
+bg_color = Color(0, 0.878431, 0, 1)
+
+[node name="Entity" type="Node2D"]
+script = ExtResource("1_iiwub")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="."]
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D"]
+
+[node name="ProgressBar" type="ProgressBar" parent="CharacterBody2D"]
+offset_right = 97.0
+offset_bottom = 10.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_og8qq")
+step = 1.0
+value = 100.0
+show_percentage = false
+
+[node name="ColorRect" type="ColorRect" parent="CharacterBody2D"]
+offset_left = 100.0
+offset_right = 110.0
+offset_bottom = 10.0

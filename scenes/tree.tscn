@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://cnksotn51vt6o"]
+
+[ext_resource type="PackedScene" uid="uid://duhm1blwhymmc" path="res://scenes/entity.tscn" id="1_avsvi"]
+[ext_resource type="Script" uid="uid://jj8ynkmm80bk" path="res://scripts/Tree.cs" id="2_viusy"]
+[ext_resource type="Texture2D" uid="uid://diatg16gf61jw" path="res://sprites/trees/PNG/Trees_source.png" id="2_vplca"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_viusy"]
+radius = 14.0
+height = 76.0
+
+[node name="Tree" instance=ExtResource("1_avsvi")]
+script = ExtResource("2_viusy")
+
+[node name="CharacterBody2D" parent="." index="0"]
+motion_mode = 1
+
+[node name="CollisionShape2D" parent="CharacterBody2D" index="0"]
+shape = SubResource("CapsuleShape2D_viusy")
+
+[node name="ProgressBar" parent="CharacterBody2D" index="1"]
+offset_left = -19.0
+offset_top = -45.0
+offset_right = 78.0
+offset_bottom = -35.0
+scale = Vector2(0.4, 0.4)
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" index="2"]
+texture_filter = 1
+texture = ExtResource("2_vplca")
+region_enabled = true
+region_rect = Rect2(0, 0, 64.3149, 79.2575)
+
+[node name="ColorRect" parent="CharacterBody2D" index="3"]
+offset_left = 21.0
+offset_top = -45.0
+offset_right = 25.0
+offset_bottom = -41.0

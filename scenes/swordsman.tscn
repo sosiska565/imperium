@@ -1,0 +1,205 @@
+[gd_scene load_steps=28 format=3 uid="uid://c3mxtkmpfkcxi"]
+
+[ext_resource type="PackedScene" uid="uid://duhm1blwhymmc" path="res://scenes/entity.tscn" id="1_bac06"]
+[ext_resource type="Script" uid="uid://blsf3wp4cwd3e" path="res://scripts/Swordsman.cs" id="2_6mje0"]
+[ext_resource type="Texture2D" uid="uid://clx23rwmx1ah1" path="res://sprites/mob/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_Idle_with_shadow.png" id="3_r7u1p"]
+[ext_resource type="Texture2D" uid="uid://bseybqjvafp4y" path="res://sprites/mob/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_attack_with_shadow.png" id="3_s1psh"]
+[ext_resource type="Texture2D" uid="uid://d7dd27pfvnul" path="res://sprites/mob/PNG/Swordsman_lvl1/With_shadow/Swordsman_lvl1_Walk_with_shadow.png" id="5_s1psh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jtonm"]
+size = Vector2(23, 36)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8068f"]
+atlas = ExtResource("3_s1psh")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_m4nto"]
+atlas = ExtResource("3_s1psh")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h7ukg"]
+atlas = ExtResource("3_s1psh")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sc1u0"]
+atlas = ExtResource("3_s1psh")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qm2of"]
+atlas = ExtResource("3_s1psh")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsx0e"]
+atlas = ExtResource("3_s1psh")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfl41"]
+atlas = ExtResource("3_s1psh")
+region = Rect2(384, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6i2fm"]
+atlas = ExtResource("3_s1psh")
+region = Rect2(448, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1psh"]
+atlas = ExtResource("3_r7u1p")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jtonm"]
+atlas = ExtResource("3_r7u1p")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xauwr"]
+atlas = ExtResource("3_r7u1p")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6vopk"]
+atlas = ExtResource("3_r7u1p")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plnse"]
+atlas = ExtResource("3_r7u1p")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncrap"]
+atlas = ExtResource("5_s1psh")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_11fqc"]
+atlas = ExtResource("5_s1psh")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbyuo"]
+atlas = ExtResource("5_s1psh")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qxl16"]
+atlas = ExtResource("5_s1psh")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vj5qx"]
+atlas = ExtResource("5_s1psh")
+region = Rect2(256, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_32w2b"]
+atlas = ExtResource("5_s1psh")
+region = Rect2(320, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8068f"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8068f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_m4nto")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h7ukg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_sc1u0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qm2of")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsx0e")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vfl41")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6i2fm")
+}],
+"loop": true,
+"name": &"attack",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1psh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jtonm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xauwr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6vopk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plnse")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncrap")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_11fqc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbyuo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qxl16")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vj5qx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_32w2b")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_r7u1p"]
+radius = 23.0868
+
+[node name="Swordsman" instance=ExtResource("1_bac06")]
+script = ExtResource("2_6mje0")
+
+[node name="CollisionShape2D" parent="CharacterBody2D" index="0"]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_jtonm")
+
+[node name="ProgressBar" parent="CharacterBody2D" index="1"]
+offset_left = -16.0
+offset_top = -22.0
+offset_right = 81.0
+offset_bottom = -12.0
+scale = Vector2(0.3, 0.3)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" index="2"]
+texture_filter = 1
+position = Vector2(9.53674e-07, 9.53674e-07)
+scale = Vector2(1.35938, 1.35938)
+sprite_frames = SubResource("SpriteFrames_8068f")
+animation = &"walk"
+autoplay = "idle"
+frame_progress = 0.769692
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D" index="3"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D" index="0"]
+shape = SubResource("CircleShape2D_r7u1p")
+
+[node name="ColorRect" parent="CharacterBody2D" index="4"]
+offset_left = 14.0
+offset_top = -22.0
+offset_right = 17.0
+offset_bottom = -19.0
+
+[node name="Label" type="Label" parent="CharacterBody2D" index="5"]
+offset_left = 18.0
+offset_top = -22.0
+offset_right = 58.0
+offset_bottom = -7.0
+scale = Vector2(0.2, 0.2)

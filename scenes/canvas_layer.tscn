@@ -1,0 +1,198 @@
+[gd_scene load_steps=17 format=3 uid="uid://belv716uthpho"]
+
+[ext_resource type="Texture2D" uid="uid://71r6i30iueg1" path="res://sprites/items/item989.png" id="1_c4rma"]
+[ext_resource type="Script" uid="uid://bany2sokfxhem" path="res://scripts/CanvasLayer.cs" id="1_ek3oe"]
+[ext_resource type="Texture2D" uid="uid://bnlcfufkjlr0x" path="res://sprites/items/item1127.png" id="2_ghj5q"]
+[ext_resource type="Texture2D" uid="uid://b302l5xubjwi4" path="res://sprites/items/item43.png" id="4_mg525"]
+[ext_resource type="Script" uid="uid://5jm1vvufktvg" path="res://scripts/BuyEntityButton.cs" id="5_kfwc7"]
+[ext_resource type="PackedScene" uid="uid://c068dw3afnsh6" path="res://scenes/forester.tscn" id="6_4a2ha"]
+[ext_resource type="PackedScene" uid="uid://elu2rkttlvs" path="res://scenes/miner.tscn" id="7_g6s7q"]
+[ext_resource type="Texture2D" uid="uid://boicy735auabi" path="res://sprites/items/item24.png" id="7_jtalx"]
+[ext_resource type="Texture2D" uid="uid://baho4f6mr6tqa" path="res://sprites/items/item4.png" id="9_6gso4"]
+[ext_resource type="PackedScene" uid="uid://c3mxtkmpfkcxi" path="res://scenes/swordsman.tscn" id="10_0gp8r"]
+[ext_resource type="Script" uid="uid://cl2t5ur8iwafb" path="res://scripts/Restart.cs" id="11_8hp1u"]
+[ext_resource type="Texture2D" uid="uid://bdaauk65wdgol" path="res://sprites/items/item43-export.png" id="11_i58dl"]
+[ext_resource type="Script" uid="uid://bl45cpu4hvvi6" path="res://scripts/LevelUpButton.cs" id="12_5w214"]
+[ext_resource type="Script" uid="uid://dx7ha0fvhqemo" path="res://scripts/Quit.cs" id="12_jgm0l"]
+[ext_resource type="Texture2D" uid="uid://d4cgegm8g8a3x" path="res://sprites/items/item24-export.png" id="13_1m5mi"]
+[ext_resource type="Texture2D" uid="uid://bsqtf5quu17e1" path="res://sprites/items/item4-export.png" id="14_xfvq4"]
+
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_ek3oe")
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control"]
+layout_mode = 2
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 516.0
+offset_bottom = 84.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="wood" type="TextureRect" parent="Control/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("1_c4rma")
+
+[node name="wood_counter" type="Label" parent="Control/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="iron" type="TextureRect" parent="Control/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("2_ghj5q")
+
+[node name="iron_counter" type="Label" parent="Control/HBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="MarginContainer2" type="MarginContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="ForesterButton" type="TextureButton" parent="Control/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+tooltip_text = "Forester
+Price: 50 wood"
+texture_normal = ExtResource("4_mg525")
+stretch_mode = 0
+script = ExtResource("5_kfwc7")
+scene = ExtResource("6_4a2ha")
+
+[node name="MarginContainer3" type="MarginContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="MinerButton" type="TextureButton" parent="Control/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+tooltip_text = "Miner
+Price: 50 wood"
+texture_normal = ExtResource("7_jtalx")
+stretch_mode = 0
+script = ExtResource("5_kfwc7")
+scene = ExtResource("7_g6s7q")
+
+[node name="MarginContainer4" type="MarginContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="SwordsManButton" type="TextureButton" parent="Control/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+tooltip_text = "Swordsman
+Price: 50 wood, 30 iron"
+texture_normal = ExtResource("9_6gso4")
+stretch_mode = 0
+script = ExtResource("5_kfwc7")
+scene = ExtResource("10_0gp8r")
+
+[node name="MarginContainer5" type="MarginContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="ForesterLevelUpButton" type="TextureButton" parent="Control/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+tooltip_text = "Swordsman level up
+Price: 100 wood, 30 iron"
+texture_normal = ExtResource("11_i58dl")
+stretch_mode = 0
+script = ExtResource("12_5w214")
+entity = "forester"
+
+[node name="MarginContainer6" type="MarginContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="MinerLevelUpButton" type="TextureButton" parent="Control/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+tooltip_text = "Miner level up
+Price: 150 wood, 45 iron"
+texture_normal = ExtResource("13_1m5mi")
+stretch_mode = 0
+script = ExtResource("12_5w214")
+entity = "miner"
+
+[node name="MarginContainer7" type="MarginContainer" parent="Control/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+
+[node name="SwordsmanLevelUpButton" type="TextureButton" parent="Control/HBoxContainer"]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+tooltip_text = "Swordsman level up
+Price: 150 wood, 60 iron"
+texture_normal = ExtResource("14_xfvq4")
+stretch_mode = 0
+script = ExtResource("12_5w214")
+entity = "swordsman"
+
+[node name="PanelContainer" type="PanelContainer" parent="Control"]
+process_mode = 3
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -416.0
+offset_top = -168.0
+offset_right = 416.0
+offset_bottom = 168.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/PanelContainer"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Control/PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 6
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/PanelContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Restart" type="Button" parent="Control/PanelContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+text = "Try again"
+script = ExtResource("11_8hp1u")
+
+[node name="Quit" type="Button" parent="Control/PanelContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+text = "quit"
+script = ExtResource("12_jgm0l")

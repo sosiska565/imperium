@@ -1,0 +1,102 @@
+[gd_scene load_steps=13 format=3 uid="uid://circ6b66wpe7v"]
+
+[ext_resource type="Texture2D" uid="uid://blgaxhqp42ksi" path="res://sprites/tower/2 Idle/4.png" id="1_2x682"]
+[ext_resource type="PackedScene" uid="uid://duhm1blwhymmc" path="res://scenes/entity.tscn" id="1_ay4al"]
+[ext_resource type="Script" uid="uid://t2digsysyfss" path="res://scripts/Tower.cs" id="2_ktxwe"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ay4al"]
+size = Vector2(43, 57)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qrbg1"]
+atlas = ExtResource("1_2x682")
+region = Rect2(0, 0, 70, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jfguu"]
+atlas = ExtResource("1_2x682")
+region = Rect2(70, 0, 70, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_85u2j"]
+atlas = ExtResource("1_2x682")
+region = Rect2(140, 0, 70, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xl0gn"]
+atlas = ExtResource("1_2x682")
+region = Rect2(210, 0, 70, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vqps3"]
+atlas = ExtResource("1_2x682")
+region = Rect2(280, 0, 70, 130)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qfw7u"]
+atlas = ExtResource("1_2x682")
+region = Rect2(350, 0, 70, 130)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p8022"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qrbg1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jfguu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_85u2j")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xl0gn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vqps3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qfw7u")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ktxwe"]
+radius = 97.0052
+
+[node name="Tower" instance=ExtResource("1_ay4al")]
+script = ExtResource("2_ktxwe")
+scene = null
+cooldownSpawn = 60
+
+[node name="CollisionShape2D" parent="CharacterBody2D" index="0"]
+position = Vector2(-0.5, 30.5)
+shape = SubResource("RectangleShape2D_ay4al")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D" index="1"]
+texture_filter = 1
+position = Vector2(-1, 0)
+sprite_frames = SubResource("SpriteFrames_p8022")
+autoplay = "default"
+
+[node name="ProgressBar" parent="CharacterBody2D" index="2"]
+offset_left = -19.0
+offset_top = -40.0
+offset_right = 78.0
+offset_bottom = -30.0
+scale = Vector2(0.4, 0.4)
+
+[node name="ColorRect" parent="CharacterBody2D" index="3"]
+offset_left = 21.0
+offset_top = -40.0
+offset_right = 25.0
+offset_bottom = -36.0
+
+[node name="Area2D" type="Area2D" parent="CharacterBody2D" index="4"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D/Area2D" index="0"]
+position = Vector2(0, 10)
+shape = SubResource("CircleShape2D_ktxwe")
+
+[node name="Label" type="Label" parent="CharacterBody2D" index="5"]
+offset_left = 27.0
+offset_top = -40.0
+offset_right = 67.0
+offset_bottom = -25.0
+scale = Vector2(0.26, 0.26)
